@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About La Maison — Elvare Paris Haute Parfumerie</title>
+  <meta name="description" content="Discover the story of Elvare Paris — rare French perfumery handcrafted in Grasse and Paris with 90-day cold maceration and pure botanical essences.">
+
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261204_v12">
+
+  <style>
+    .elvare-nav-drawer, .elvare-cart-drawer { visibility: hidden !important; }
+    .elvare-cart-drawer__empty { display: none !important; }
+    .elvare-cart-drawer__empty.is-visible { display: flex !important; }
+  </style>
+</head>
+<body class="elvare-collection-page elvare-inner-page">
+
+  <!-- ANNOUNCEMENT BAR -->
+  <div class="announcement-bar-section">
+    <div class="announcement-bar color-scheme-4 gradient focus-inset" role="region" aria-label="Announcement">
+      <div class="announcement-bar__marquee">
+        <div class="announcement-bar__track">
+          <div class="announcement-bar__group">
+            <span class="announcement-bar__message">BEST OFFERS APPLIED AT CHECKOUT</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹1,500</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">FREE 5ML DISCOVERY VIAL WITH EVERY ORDER</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">HANDCRAFTED FRENCH PARFUMERIE · GRASSE ESSENCES</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">90-DAY COLD MACERATION · 12+ HR SILLAGE</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+            <span class="announcement-bar__message">USE CODE PARIS20 FOR 20% OFF</span>
+            <span class="announcement-bar__sep" aria-hidden="true">✦</span>
+          </div>
+          <div class="announcement-bar__group" aria-hidden="true">
+            <span class="announcement-bar__message">BEST OFFERS APPLIED AT CHECKOUT</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">COMPLIMENTARY EXPRESS SHIPPING ABOVE ₹1,500</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">FREE 5ML DISCOVERY VIAL WITH EVERY ORDER</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">HANDCRAFTED FRENCH PARFUMERIE · GRASSE ESSENCES</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">90-DAY COLD MACERATION · 12+ HR SILLAGE</span>
+            <span class="announcement-bar__sep">✦</span>
+            <span class="announcement-bar__message">USE CODE PARIS20 FOR 20% OFF</span>
+            <span class="announcement-bar__sep">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <sticky-header data-sticky-type="always" class="header-wrapper color-scheme-1 header-wrapper--border-bottom">
+    <header class="site-header">
+      <div class="site-header__left">
+        <button class="header__menu-btn" aria-label="Open Navigation Menu" aria-controls="elvareNavDrawer" aria-expanded="false" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-hamburger" viewBox="0 0 18 16" width="18" height="16">
+            <path fill="#ffffff" d="M1 .5a.5.5 0 1 0 0 1h15.71a.5.5 0 0 0 0-1zM.5 8a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1A.5.5 0 0 1 .5 8m0 7a.5.5 0 0 1 .5-.5h15.71a.5.5 0 0 1 0 1H1a.5.5 0 0 1-.5-.5"/>
+          </svg>
+        </button>
+      </div>
+      <div class="site-header__center">
+        <a href="index.html" class="site-header__logo-link" aria-label="Elvare Paris Home">
+          <img src="images/elvare_logo.webp" alt="ELVARE PARIS" class="site-header__logo-img" width="140" height="52">
+        </a>
+      </div>
+      <div class="site-header__right">
+        <a class="button_header_nav" href="shop.html">Shop</a>
+        <a href="#cart" class="header__cart-link" id="headerCartBtn" aria-label="Cart" aria-controls="elvareCartDrawer" aria-expanded="false">
+          <svg class="header-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22.172 20.878">
+            <g transform="translate(0.15 0.15)">
+              <g>
+                <path d="M23.884,9.535a2.215,2.215,0,0,0-1.726-.852H8.139L7.7,6.98A2.213,2.213,0,0,0,5.561,5.3H3.214a.714.714,0,0,0,0,1.427H5.561A.761.761,0,0,1,6.3,7.3L9.106,18.489a2.213,2.213,0,0,0,2.141,1.68h9.184a2.193,2.193,0,0,0,2.141-1.68L24.3,11.4A2.11,2.11,0,0,0,23.884,9.535Zm-.99,1.542-1.726,7.09a.761.761,0,0,1-.737.575H11.247a.761.761,0,0,1-.737-.575l-2-8.033h13.65a.763.763,0,0,1,.6.3A.722.722,0,0,1,22.894,11.077Z" transform="translate(-2.5 -5.3)" fill="#ffffff"></path>
+                <path d="M34.594,73.9a2.394,2.394,0,1,0,2.394,2.394A2.407,2.407,0,0,0,34.594,73.9Zm0,3.338a.944.944,0,1,1,.944-.944A.963.963,0,0,1,34.594,77.238Z" transform="translate(-25.364 -58.11)" fill="#ffffff"></path>
+              </g>
+            </g>
+          </svg>
+          <span class="header__cart-count" id="headerCartCount">1</span>
+        </a>
+      </div>
+    </header>
+  </sticky-header>
+
+  <!-- SIDEBAR NAVIGATION DRAWER -->
+  <div id="elvareNavDrawer" class="elvare-nav-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Main Navigation">
+    <div class="elvare-nav-drawer__backdrop" id="elvareNavBackdrop"></div>
+    <div class="elvare-nav-drawer__container">
+      <div class="elvare-nav-drawer__header">
+        <a href="index.html" class="elvare-nav-drawer__logo-link" aria-label="Elvare Paris Home">
+          <img src="images/elvare_logo_black.webp" alt="ELVARE PARIS" class="elvare-nav-drawer__logo-img" width="115" height="42">
+        </a>
+        <button type="button" class="elvare-nav-drawer__close-btn" id="elvareNavCloseBtn" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="elvare-nav-drawer__body">
+        <p class="elvare-nav-drawer__eyebrow">HAUTE PARFUMERIE · PARIS</p>
+        <nav class="elvare-nav-drawer__nav" aria-label="Main Menu">
+          <ul class="elvare-nav-drawer__list">
+            <li class="elvare-nav-drawer__item">
+              <a href="index.html" class="elvare-nav-drawer__link">
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">01</span><span class="elvare-nav-drawer__link-text">Home</span></div>
+                <span class="elvare-nav-drawer__link-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </a>
+            </li>
+            <li class="elvare-nav-drawer__item">
+              <a href="shop.html" class="elvare-nav-drawer__link">
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">02</span><span class="elvare-nav-drawer__link-text">Shop</span><span class="elvare-nav-drawer__link-badge">ALL</span></div>
+                <span class="elvare-nav-drawer__link-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </a>
+              <div class="elvare-nav-drawer__sublist">
+                <a href="product-details.html?id=wild-soul" class="elvare-nav-drawer__sublink">Wild Soul</a>
+                <span class="elvare-nav-drawer__subdot">·</span>
+                <a href="product-details.html?id=scarlet-secret" class="elvare-nav-drawer__sublink">Scarlet Secret</a>
+                <span class="elvare-nav-drawer__subdot">·</span>
+                <a href="product-details.html?id=musk-prive" class="elvare-nav-drawer__sublink">Musk Privé</a>
+                <span class="elvare-nav-drawer__subdot">·</span>
+                <a href="product-details.html?id=noble-vice" class="elvare-nav-drawer__sublink">Noble Vice</a>
+              </div>
+            </li>
+            <li class="elvare-nav-drawer__item">
+              <a href="about.html" class="elvare-nav-drawer__link is-current-page">
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">03</span><span class="elvare-nav-drawer__link-text">About Us</span><span class="elvare-nav-drawer__link-badge elvare-nav-drawer__link-badge--dark">ACTIVE</span></div>
+                <span class="elvare-nav-drawer__link-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </a>
+            </li>
+            <li class="elvare-nav-drawer__item">
+              <a href="contact.html" class="elvare-nav-drawer__link">
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">04</span><span class="elvare-nav-drawer__link-text">Contact</span></div>
+                <span class="elvare-nav-drawer__link-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </a>
+            </li>
+            <li class="elvare-nav-drawer__item">
+              <a href="cart.html" class="elvare-nav-drawer__link">
+                <div class="elvare-nav-drawer__link-left"><span class="elvare-nav-drawer__link-num">05</span><span class="elvare-nav-drawer__link-text">Shopping Cart</span><span class="elvare-nav-drawer__link-badge" id="navCartCount">1</span></div>
+                <span class="elvare-nav-drawer__link-arrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <a href="product-details.html?id=discovery-set" class="elvare-nav-drawer__spotlight" aria-label="Explore Discovery Coffret">
+          <img src="images/parisian_coffret_main.png" alt="Discovery Coffret" class="elvare-nav-drawer__spotlight-img" width="54" height="54">
+          <div class="elvare-nav-drawer__spotlight-info">
+            <span class="elvare-nav-drawer__spotlight-tag">PARISIAN COFFRET · 4×12ML</span>
+            <div class="elvare-nav-drawer__spotlight-title">Signature Discovery Set</div>
+            <span class="elvare-nav-drawer__spotlight-cta">EXPLORE COFFRET →</span>
+          </div>
+        </a>
+
+        <div class="elvare-nav-drawer__bottom">
+          <div class="elvare-nav-drawer__utility-menu">
+            <a href="https://sarkar-store-track-order.shiprocket.co/" class="elvare-nav-drawer__utility-btn track__order" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              <span>Track Order</span>
+            </a>
+            <a href="contact.html" class="elvare-nav-drawer__utility-btn account_login">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>Concierge</span>
+            </a>
+          </div>
+          <p class="elvare-nav-drawer__copyright">All rights reserved to Elvare Paris.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MINI CART DRAWER -->
+  <div id="elvareCartDrawer" class="elvare-cart-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="elvare-cart-drawer__backdrop" id="elvareCartBackdrop"></div>
+    <div class="elvare-cart-drawer__container">
+      <div class="elvare-cart-drawer__header">
+        <div class="elvare-cart-drawer__heading-group">
+          <h2 class="elvare-cart-drawer__title">SHOPPING BAG</h2>
+          <span class="elvare-cart-drawer__count" id="cartDrawerCount">(1)</span>
+        </div>
+        <button type="button" class="elvare-cart-drawer__close-btn" id="elvareCartCloseBtn" aria-label="Close cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="elvare-cart-drawer__perk">
+        <div class="elvare-cart-drawer__perk-text"><span>✦</span> COMPLIMENTARY EXPRESS SHIPPING UNLOCKED</div>
+        <div class="elvare-cart-drawer__perk-bar"><div class="elvare-cart-drawer__perk-fill" style="width: 100%;"></div></div>
+      </div>
+      <div class="elvare-cart-drawer__body" id="elvareCartBody">
+        <div class="elvare-cart-drawer__items" id="elvareCartItemsList"></div>
+        <div class="elvare-cart-drawer__empty" id="elvareCartEmpty" style="display: none;">
+          <div class="elvare-cart-empty__icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          </div>
+          <h3 class="elvare-cart-empty__title">YOUR BAG IS EMPTY</h3>
+          <p class="elvare-cart-empty__desc">Explore our Haute Parfumerie creations and find your signature scent.</p>
+          <a href="shop.html" class="elvare-cart-empty__btn" id="elvareCartContinueBtn">EXPLORE SHOP →</a>
+        </div>
+      </div>
+      <div class="elvare-cart-drawer__bonus">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span>Complimentary 5ml discovery sample included with your order</span>
+      </div>
+      <div class="elvare-cart-drawer__footer" id="elvareCartFooter">
+        <div class="elvare-cart-drawer__totals">
+          <div class="elvare-cart-drawer__total-row">
+            <span class="elvare-cart-drawer__total-label">Subtotal</span>
+            <span class="elvare-cart-drawer__total-val" id="cartDrawerSubtotal">₹ 2,499.00</span>
+          </div>
+          <div class="elvare-cart-drawer__total-row elvare-cart-drawer__total-row--shipping">
+            <span class="elvare-cart-drawer__total-label">Shipping</span>
+            <span class="elvare-cart-drawer__total-val elvare-cart-drawer__free-shipping">COMPLIMENTARY</span>
+          </div>
+          <p class="elvare-cart-drawer__tax-note">Taxes included. Handcrafted in Paris.</p>
+        </div>
+        <div class="elvare-cart-drawer__actions">
+          <a href="cart.html" class="elvare-cart-drawer__view-cart-btn"><span>VIEW FULL CART</span><span>→</span></a>
+          <button type="button" class="elvare-cart-drawer__checkout-btn" id="elvareCartCheckoutBtn">
+            <span>PROCEED TO CHECKOUT</span>
+            <span class="elvare-cart-checkout-arrow">→</span>
+          </button>
+        </div>
+        <p class="elvare-cart-drawer__security">🔒 256-Bit Encrypted Checkout · 100% Authentic French Perfumery</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDITORIAL HERO (DESKTOP: BOTTOM CENTER TEXT, MOBILE: aboutheromobile.png + TOP CENTER TEXT) -->
+  <section class="elvare-about-hero" aria-label="La Maison Elvare Paris">
+    <picture class="elvare-about-hero__picture">
+      <source media="(max-width: 768px)" srcset="images/aboutheromobile.png">
+      <img src="images/abouthero.png" alt="Elvare Paris Haute Parfumerie Collection" class="elvare-about-hero__bg-img" decoding="async">
+    </picture>
+    <div class="elvare-about-hero__content">
+      <p class="elvare-about-hero__eyebrow">LA MAISON ELVARE · EST. PARIS</p>
+      <h1 class="elvare-about-hero__title">Rare French Perfumery</h1>
+    </div>
+  </section>
+
+  <!-- MAISON METRICS STRIP -->
+  <section class="elvare-about-stats" aria-label="Elvare Paris Craft Metrics">
+    <div class="elvare-about-stats__grid">
+      <div class="elvare-about-stat">
+        <strong>90 Days</strong>
+        <span>Cold Grasse Maceration</span>
+      </div>
+      <div class="elvare-about-stat">
+        <strong>22–25%</strong>
+        <span>Pure Aromatic Essences</span>
+      </div>
+      <div class="elvare-about-stat">
+        <strong>12+ Hrs</strong>
+        <span>Enduring Skin Sillage</span>
+      </div>
+      <div class="elvare-about-stat">
+        <strong>100%</strong>
+        <span>IFRA &amp; Cruelty-Free</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAISON STORY, MISSION & VISION BENTO SECTION -->
+  <section class="elvare-about-bento" aria-label="Maison Elvare Story, Mission and Vision">
+    <div class="elvare-about-bento__container">
+
+      <!-- TOP ROW: MAISON STORY + EDITORIAL IMAGE -->
+      <div class="elvare-about-bento__top">
+        <article class="elvare-about-bento__card elvare-about-bento__story">
+          <div class="elvare-about-bento__pill">
+            <span class="elvare-about-bento__pill-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+              </svg>
+            </span>
+            <span>Maison Elvare</span>
+          </div>
+
+          <h2 class="elvare-about-bento__headline">Luxury fragrance made to leave a lasting impression.</h2>
+
+          <div class="elvare-about-bento__copy">
+            <p>Elvare Paris creates premium perfumes for men, women and unisex fragrance lovers, blending refined florals, warm woods, sensual musk and modern fragrance notes.</p>
+            <p>From everyday scents to memorable occasions, each long lasting perfume is crafted to complement your personality and become part of your signature.</p>
+          </div>
+        </article>
+
+        <figure class="elvare-about-bento__media">
+          <img
+            src="images/visionimg.png"
+            alt="Elvare Paris fragrance ingredients"
+            class="elvare-about-bento__img"
+            width="1402"
+            height="1122"
+            loading="lazy"
+            decoding="async"
+          >
+        </figure>
+      </div>
+
+      <!-- BOTTOM ROW: MISSION & VISION CARDS -->
+      <div class="elvare-about-bento__bottom">
+        <article class="elvare-about-bento__card elvare-about-bento__mv">
+          <div class="elvare-about-bento__mv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="5"></circle>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+          <span class="elvare-about-bento__mv-label">Mission</span>
+          <h3 class="elvare-about-bento__mv-title">To make premium fragrance feel personal.</h3>
+          <p class="elvare-about-bento__mv-desc">We create premium perfumes for men, women and unisex fragrance lovers, crafted with distinctive notes and a lasting fragrance experience that fits effortlessly into everyday life.</p>
+        </article>
+
+        <article class="elvare-about-bento__card elvare-about-bento__mv">
+          <div class="elvare-about-bento__mv-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <span class="elvare-about-bento__mv-label">Vision</span>
+          <h3 class="elvare-about-bento__mv-title">To make modern luxury fragrance more personal.</h3>
+          <p class="elvare-about-bento__mv-desc">Our vision is to build a fragrance brand where quality, individuality and timeless scents come together - making every perfume for men and women a memorable part of your story.</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDITORIAL SPLIT 1 (EXACT HOME SECTION 2 CARD STYLE) -->
+  <div class="shopify-section elvare-combo-section elvare-founder-section" id="craftsmanship">
+    <section class="sarkar-combo sarkar-combo--founder">
+      <div class="sarkar-combo__image">
+        <picture>
+          <img src="images/founder-1.jpeg" alt="Dipti Shah — Founder, Elvare Paris" width="1122" height="1402" loading="lazy">
+        </picture>
+      </div>
+      <div class="sarkar-combo__details">
+        <div class="sarkar-combo__top">
+          <span>FOUNDER · ELVARE PARIS</span>
+          <span class="sarkar-combo__eyebrow-line"></span>
+        </div>
+        <h2 class="sarkar-combo__title">DIPTI SHAH</h2>
+        <p class="sarkar-combo__description">
+          Every great fragrance begins with a vision, but it takes relentless passion to bring it to life. We don't just create a perfume; we bottle an identity, a feeling, and a legacy. The world is about to smell a lot more visionary.
+        </p>
+        <div class="sarkar-combo__badges">
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img src="images/icon_eiffel_transparent_centered.webp" alt="Authentic French Formulation" width="36" height="36" loading="lazy">
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>FRENCH ORIGIN</strong>
+              <small>Compounded with Grasse botanicals.</small>
+            </div>
+          </div>
+          <div class="sarkar-combo__badges-separator"></div>
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img src="images/icon_vial_transparent_centered.webp" alt="Discovery Sample" width="36" height="36" loading="lazy">
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>TRY RISK-FREE</strong>
+              <small>5ml discovery vial with every flacon.</small>
+            </div>
+          </div>
+        </div>
+        <a href="shop.html" class="sarkar-combo__button" style="text-decoration:none;">
+          <span class="sarkar-combo__button-text">EXPLORE THE BOUTIQUE</span>
+          <span class="sarkar-combo__button-arrow">→</span>
+        </a>
+        <div class="elvare-founder-engagement" aria-label="Founder post engagement">
+          <span class="elvare-founder-engagement__item elvare-founder-engagement__item--repost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2 9 5 6 8 9"></polyline>
+              <path d="M5 6v9a3 3 0 0 0 3 3h5"></path>
+              <polyline points="22 15 19 18 16 15"></polyline>
+              <path d="M19 18V9a3 3 0 0 0-3-3h-5"></path>
+            </svg>
+            <span>8</span>
+          </span>
+          <span class="elvare-founder-engagement__item elvare-founder-engagement__item--like">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d45b63" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>128</span>
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOUNDERS CONTINUOUS LUXURY MARQUEE -->
+  <section class="elvare-shop-marquee" aria-label="Elvare Paris Founders Highlights">
+    <div class="elvare-shop-marquee__track">
+      <div class="elvare-shop-marquee__group">
+        <span class="elvare-shop-marquee__item">ELVARE PARIS · FOUNDERS</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">DIPTI SHAH · SANIKA KADAM</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">HAUTE PARFUMERIE · PARIS</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">BOTTLING IDENTITY, FEELING &amp; LEGACY</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">90-DAY GRASSE MATURATION</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+        <span class="elvare-shop-marquee__item">TIMELESS &amp; DEEPLY PERSONAL</span>
+        <span class="elvare-shop-marquee__sep" aria-hidden="true">✦</span>
+      </div>
+      <div class="elvare-shop-marquee__group" aria-hidden="true">
+        <span class="elvare-shop-marquee__item">ELVARE PARIS · FOUNDERS</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">DIPTI SHAH · SANIKA KADAM</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">HAUTE PARFUMERIE · PARIS</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">BOTTLING IDENTITY, FEELING &amp; LEGACY</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">90-DAY GRASSE MATURATION</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+        <span class="elvare-shop-marquee__item">TIMELESS &amp; DEEPLY PERSONAL</span>
+        <span class="elvare-shop-marquee__sep">✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER 2 SPLIT (LEFT TEXT, RIGHT IMAGE — EXACT HOME SECTION 2 CARD STYLE) -->
+  <div class="shopify-section elvare-combo-section elvare-founder-section" id="founder-sanika">
+    <section class="sarkar-combo sarkar-combo--founder sarkar-combo--founder-reverse">
+      <div class="sarkar-combo__details">
+        <div class="sarkar-combo__top">
+          <span>FOUNDER · ELVARE PARIS</span>
+          <span class="sarkar-combo__eyebrow-line"></span>
+        </div>
+        <h2 class="sarkar-combo__title">SANIKA KADAM</h2>
+        <p class="sarkar-combo__description">
+          Every note in this bottle has been thoughtfully sourced and blended to create an experience that is timeless and deeply personal. This scent is an invitation to embrace your own story. Thank you for being part of this beautiful journey.
+        </p>
+        <div class="sarkar-combo__badges">
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img src="images/icon_eiffel_transparent_centered.webp" alt="Authentic French Formulation" width="36" height="36" loading="lazy">
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>FRENCH ORIGIN</strong>
+              <small>Compounded with Grasse botanicals.</small>
+            </div>
+          </div>
+          <div class="sarkar-combo__badges-separator"></div>
+          <div class="sarkar-combo__badge">
+            <div class="sarkar-combo__badge-icon">
+              <img src="images/icon_vial_transparent_centered.webp" alt="Discovery Sample" width="36" height="36" loading="lazy">
+            </div>
+            <div class="sarkar-combo__badge-divider"></div>
+            <div class="sarkar-combo__badge-text">
+              <strong>TRY RISK-FREE</strong>
+              <small>5ml discovery vial with every flacon.</small>
+            </div>
+          </div>
+        </div>
+        <a href="shop.html" class="sarkar-combo__button" style="text-decoration:none;">
+          <span class="sarkar-combo__button-text">EXPLORE THE BOUTIQUE</span>
+          <span class="sarkar-combo__button-arrow">→</span>
+        </a>
+        <div class="elvare-founder-engagement" aria-label="Founder post engagement">
+          <span class="elvare-founder-engagement__item elvare-founder-engagement__item--repost">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="2 9 5 6 8 9"></polyline>
+              <path d="M5 6v9a3 3 0 0 0 3 3h5"></path>
+              <polyline points="22 15 19 18 16 15"></polyline>
+              <path d="M19 18V9a3 3 0 0 0-3-3h-5"></path>
+            </svg>
+            <span>6</span>
+          </span>
+          <span class="elvare-founder-engagement__item elvare-founder-engagement__item--like">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#d45b63" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span>96</span>
+          </span>
+        </div>
+      </div>
+      <div class="sarkar-combo__image">
+        <picture>
+          <img src="images/founder-2.jpeg" alt="Sanika Kadam — Founder, Elvare Paris" width="1122" height="1402" loading="lazy">
+        </picture>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOUR PILLARS OF ELVARE PARIS -->
+  <section class="elvare-about-pillars-section">
+    <div class="elvare-about-pillars-inner">
+      <div class="elvare-collection-hero__top">
+        <p class="elvare-collection-hero__eyebrow"><span></span>OUR PHILOSOPHY<span></span></p>
+        <h2 class="elvare-collection-hero__title" style="font-size:clamp(24px,3.6vw,42px);">THE FOUR PILLARS</h2>
+      </div>
+
+      <div class="elvare-about-pillars-grid">
+        <article class="elvare-about-pillar-card">
+          <div class="elvare-about-pillar-num">01</div>
+          <h3>Noble Raw Materials</h3>
+          <p>Calabrian bergamot, Grasse Rose Damascena, Florentine orris butter, and Haitian vetiver sourced from ethical harvests.</p>
+        </article>
+        <article class="elvare-about-pillar-card">
+          <div class="elvare-about-pillar-num">02</div>
+          <h3>High Oil Concentration</h3>
+          <p>Bottled exclusively at Eau de Parfum (22%) and Extrait de Parfum (25%) intensities for commanding presence from dawn to night.</p>
+        </article>
+        <article class="elvare-about-pillar-card">
+          <div class="elvare-about-pillar-num">03</div>
+          <h3>Clean Modern Chemistry</h3>
+          <p>100% free from phthalates, parabens, dyes, and animal testing — strictly adhering to European IFRA safety standards.</p>
+        </article>
+        <article class="elvare-about-pillar-card">
+          <div class="elvare-about-pillar-num">04</div>
+          <h3>Layered Architecture</h3>
+          <p>Each creation stands boldly on its own while sharing complementary musk and amber accords designed for bespoke layering.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CINEMATIC BRAND FILM (MATCHES HOME SECTION 5B) -->
+  <div class="shopify-section elvare-film-section">
+    <section class="elvare-film" aria-label="Elvare Paris Haute Parfumerie Film">
+      <div class="elvare-film__wrapper">
+        <video id="elvareCinematicVideo" class="elvare-film__video" autoplay loop muted playsinline webkit-playsinline preload="auto">
+          <source src="images/IMG_9712.mp4" type="video/mp4">
+          <source src="images/IMG_9712.webm" type="video/webm">
+        </video>
+        <button type="button" id="elvareSoundBtn" class="elvare-film__sound-toggle" aria-label="Turn sound on" title="Turn sound on">
+          <span class="elvare-film__sound-icon elvare-film__sound-icon--muted" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+          </span>
+          <span class="elvare-film__sound-icon elvare-film__sound-icon--active" aria-hidden="true" style="display: none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+          </span>
+          <span class="elvare-film__sound-label">SOUND OFF</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- EDITORIAL EMERGE SECTION (ABOUT PAGE EXCLUSIVE) -->
+  <section class="shopify-section elvare-emerge-section elvare-emerge-section--about">
+    <div class="elvare-emerge-container">
+      <picture class="elvare-emerge__picture">
+        <source media="(max-width: 739px)" srcset="images/footeraboutmobile.png">
+        <img src="images/footeraboutlarge.png" alt="ELVARE PARIS — Haute Parfumerie" class="elvare-emerge__img" width="1774" height="887" loading="lazy" decoding="async">
+      </picture>
+    </div>
+  </section>
+
+  <!-- OFFICIAL FOOTER -->
+  <footer id="contact" class="elvare-site-footer" role="contentinfo">
+    <div class="elvare-footer-container">
+      <div class="elvare-footer__grid">
+        <div class="elvare-footer__col elvare-footer__col--brand">
+          <a href="index.html" class="elvare-footer__logo-link" aria-label="Elvare Paris Homepage">
+            <img src="images/elvare_logo.webp" alt="ELVARE PARIS" class="elvare-footer__logo-img" width="150" height="56" loading="lazy">
+          </a>
+          <p class="elvare-footer__tagline">Rare French perfumery, handcrafted with Parisian poise.</p>
+          <div class="elvare-footer__socials">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="elvare-footer__social-btn" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95C18.05 21.45 22 17.19 22 12z"/></svg></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="elvare-footer__social-btn" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="https://pinterest.com" target="_blank" rel="noopener noreferrer" class="elvare-footer__social-btn" aria-label="Pinterest"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.16 9.42 7.63 11.17-.11-.95-.2-2.4.04-3.44.22-.93 1.4-5.94 1.4-5.94s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.56-1 3.99-.28 1.2.6 2.18 1.78 2.18 2.14 0 3.79-2.26 3.79-5.52 0-2.88-2.07-4.9-5.03-4.9-3.43 0-5.44 2.57-5.44 5.23 0 1.04.4 2.15.9 2.76.1.12.11.23.08.36-.09.38-.3 1.2-.34 1.37-.05.23-.19.28-.43.17-1.6-.74-2.6-3.08-2.6-4.96 0-4.04 2.94-7.75 8.47-7.75 4.45 0 7.91 3.17 7.91 7.41 0 4.42-2.78 7.98-6.65 7.98-1.3 0-2.52-.67-2.94-1.46l-.8 3.05c-.29 1.11-1.07 2.5-1.6 3.35C9.44 23.82 10.7 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/></svg></a>
+          </div>
+        </div>
+        <div class="elvare-footer__col elvare-footer__col--quick-links">
+          <h4 class="elvare-footer__heading">QUICK LINKS</h4>
+          <ul class="elvare-footer__nav-list">
+            <li><a href="index.html" class="elvare-footer__nav-link">Home</a></li>
+            <li><a href="shop.html" class="elvare-footer__nav-link">Shop</a></li>
+            <li><a href="about.html" class="elvare-footer__nav-link">About</a></li>
+            <li><a href="become-a-distributor.html" class="elvare-footer__nav-link">Become a Distributor</a></li>
+          </ul>
+        </div>
+        <div class="elvare-footer__col elvare-footer__col--client-care">
+          <h4 class="elvare-footer__heading">CUSTOMER CARE</h4>
+          <ul class="elvare-footer__nav-list">
+            <li><a href="contact.html" class="elvare-footer__nav-link">Contact</a></li>
+            <li><a href="cart.html" class="elvare-footer__nav-link">Shopping Cart</a></li>
+            <li><a href="about.html#craftsmanship" class="elvare-footer__nav-link">Our Craftsmanship</a></li>
+            <li><a href="privacy-policy.html" class="elvare-footer__nav-link">Privacy Policy</a></li>
+            <li><a href="terms.html" class="elvare-footer__nav-link">Terms &amp; Conditions</a></li>
+          </ul>
+        </div>
+        <div class="elvare-footer__col elvare-footer__col--contact">
+          <h4 class="elvare-footer__heading">BOUTIQUE CONCIERGE</h4>
+          <div class="elvare-footer__contact-info">
+            <div class="elvare-footer__contact-item">
+              <svg class="elvare-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <address class="elvare-footer__address">A - 803, Sharvil Complex, Katraj - Kondhwa Road, Opp. Iskcon Temple, Kondhwa Bk, Pune - 411048</address>
+            </div>
+            <div class="elvare-footer__contact-row">
+              <div class="elvare-footer__contact-item">
+                <svg class="elvare-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                <a href="tel:+918855083034" class="elvare-footer__contact-link">+91 8855083034</a>
+              </div>
+              <div class="elvare-footer__contact-item">
+                <svg class="elvare-footer__contact-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <a href="mailto:support@elvareparis.com" class="elvare-footer__contact-link">support@elvareparis.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="elvare-footer__bottom">
+        <div class="elvare-footer__bottom-left"><p class="elvare-footer__copyright">© 2026 Elvare Paris. All rights reserved.</p></div>
+        <div class="elvare-footer__bottom-center"><p class="elvare-footer__credit">Designed By <a href="https://launchveda.com" target="_blank" rel="noopener noreferrer" class="elvare-footer__credit-link">Launchveda</a></p></div>
+        <div class="elvare-footer__bottom-right">
+          <div class="elvare-footer__payments">
+            <span class="elvare-footer__pay-badge" title="Visa"><svg viewBox="0 0 42 24" width="42" height="24" fill="none"><rect width="42" height="24" rx="3" fill="#ffffff"/><path d="M17.4 16H15.1L16.5 7.6H18.8L17.4 16ZM24.7 7.8C24.1 7.6 23.4 7.4 22.6 7.4C20.2 7.4 18.6 8.6 18.6 10.3C18.6 11.6 19.8 12.3 20.7 12.8C21.6 13.2 21.9 13.5 21.9 13.9C21.9 14.5 21.2 14.8 20.5 14.8C19.6 14.8 19.1 14.6 18.4 14.3L18.1 14.1L17.8 16C18.4 16.3 19.4 16.5 20.4 16.5C23 16.5 24.6 15.3 24.6 13.4C24.6 11.9 23.6 11.1 22.3 10.5C21.5 10.1 21 9.8 21 9.3C21 8.9 21.5 8.5 22.4 8.5C23.1 8.5 23.6 8.7 24 8.8L24.2 8.9L24.7 7.8ZM31 7.6H29.3C28.8 7.6 28.4 7.8 28.2 8.3L24.5 16H27L27.5 14.6H30.6L30.9 16H33.1L31 7.6ZM28.2 12.6C28.4 12 29.2 10 29.2 10C29.2 10 29.3 9.7 29.4 9.4L29.6 10.4C29.6 10.4 30 12.3 30.1 12.6H28.2ZM13.6 7.6L11.4 13.5L11.2 12.3C10.8 10.9 9.6 9.4 8.3 8.7L10.4 16H13L16.7 7.6H13.6Z" fill="#1434CB"/></svg></span>
+            <span class="elvare-footer__pay-badge" title="Mastercard"><svg viewBox="0 0 42 24" width="42" height="24" fill="none"><rect width="42" height="24" rx="3" fill="#ffffff"/><circle cx="16" cy="12" r="7.5" fill="#EB001B"/><circle cx="26" cy="12" r="7.5" fill="#F79E1B"/><path d="M21 7.3C22.4 8.6 23.2 10.2 23.2 12C23.2 13.8 22.4 15.4 21 16.7C19.6 15.4 18.8 13.8 18.8 12C18.8 10.2 19.6 8.6 21 7.3Z" fill="#FF5F00"/></svg></span>
+            <span class="elvare-footer__pay-badge" title="UPI"><svg viewBox="0 0 42 24" width="42" height="24" fill="none"><rect width="42" height="24" rx="3" fill="#ffffff"/><path d="M12 6.5L8 12.5H12L9.5 17.5L16.5 11.5H12L14 6.5H12Z" fill="#0f7c3e"/><text x="17.5" y="15.5" font-family="'Unbounded', sans-serif" font-size="9" font-weight="800" fill="#2d3748">UPI</text></svg></span>
+            <span class="elvare-footer__pay-badge" title="Razorpay"><svg viewBox="0 0 62 24" width="62" height="24" fill="none"><rect width="62" height="24" rx="3" fill="#ffffff"/><path d="M11 5.5L6.5 13.5H10.5L8.5 18.5L14.8 11.2H11.2L13 5.5H11Z" fill="#0C2340"/><path d="M10.8 11.2L8.5 18.5L14.8 11.2H10.8Z" fill="#3395FF"/><text x="17" y="15.5" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#0C2340">Razorpay</text></svg></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js?v=20261204_v12"></script>
+</body>
+</html>
