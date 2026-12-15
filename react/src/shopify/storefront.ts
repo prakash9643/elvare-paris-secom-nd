@@ -196,9 +196,24 @@ export async function getProductByHandle(handle: string): Promise<StorefrontProd
 }
 
 export async function getCollectionByHandle(handle: string) {
-  if (!handle.trim()) {
+  const configuredHandle = handle.trim();
+  if (!configuredHandle) {
     throw new ShopifyStorefrontError('Set VITE_SHOPIFY_COLLECTION_HANDLE to load the Shopify collection.');
   }
+
+  let normalizedHandle = configuredHandle;
+  try {
+    const url = new URL(configuredHandle);
+    const collectionMatch = url.pathname.match(/\/collections\/([^/?#]+)/i);
+    if (collectionMatch?.[1]) normalizedHandle = decodeURIComponent(collectionMatch[1]);
+  } catch {
+    normalizedHandle = configuredHandle.replace(/^\/+|\/+$/g, '').replace(/^collections\//i, '');
+  }
+  normalizedHandle = normalizedHandle.trim();
+  if (!normalizedHandle) {
+    throw new ShopifyStorefrontError('VITE_SHOPIFY_COLLECTION_HANDLE does not contain a collection handle.');
+  }
+
   const data = await request<{
     collection: {
       id: string;
@@ -213,9 +228,9 @@ export async function getCollectionByHandle(handle: string) {
         products(first: 50) { nodes { ${productFields} } }
       }
     }`,
-    { handle },
+    { handle: normalizedHandle },
   );
-  return requireValue(data.collection, `collection "${handle}"`);
+  return requireValue(data.collection, `collection "${normalizedHandle}"`);
 }
 
 export async function searchProducts(query: string) {
