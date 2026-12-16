@@ -435,6 +435,7 @@ if (!customElements.get('sticky-header')) {
     if (raw.indexOf('scarlet') !== -1) return PRODUCT_CATALOG['scarlet-secret'];
     if (raw.indexOf('noble') !== -1) return PRODUCT_CATALOG['noble-vice'];
     if (raw.indexOf('musk') !== -1) return PRODUCT_CATALOG['musk-prive'];
+    if (raw.indexOf('scent chapter') !== -1) return null;
     if (raw.indexOf('discovery') !== -1 || raw.indexOf('coffret') !== -1 || raw.indexOf('combo') !== -1) {
       return PRODUCT_CATALOG['discovery-set'];
     }
@@ -853,7 +854,11 @@ if (!customElements.get('sticky-header')) {
     var variant = product.variant || '100ml · Eau De Parfum';
     if (window.elvareShopifyCart) {
       var addRequest = product.merchandiseId
-        ? window.elvareShopifyCart.addVariant(product.merchandiseId, addQty)
+        ? window.elvareShopifyCart.addVariant(product.merchandiseId, addQty, {
+          productTitle: product.name || product.title || '',
+          productId: product.shopifyProductId || '',
+          variantTitle: variant
+        })
         : window.elvareShopifyCart.addByHandle(product.id, variant, addQty);
       return addRequest.then(function () {
         if (openDrawer !== false) openCartDrawer();
@@ -1036,8 +1041,12 @@ if (!customElements.get('sticky-header')) {
       card.dataset.pdpNavInit = 'true';
 
       var btn = card.querySelector('[data-add-to-cart], [data-collection-add], [data-product-name]');
-      var prod = resolveProduct(card.getAttribute('data-product-id') ? card : (btn || card));
-      var targetUrl = card.getAttribute('data-product-url') || ('product-details.html?id=' + encodeURIComponent(prod.id));
+      var shopifyHandle = card.getAttribute('data-shopify-handle')
+        || (btn && btn.getAttribute('data-shopify-handle'));
+      var prod = shopifyHandle ? null : resolveProduct(card.getAttribute('data-product-id') ? card : (btn || card));
+      var productId = shopifyHandle || (prod && prod.id);
+      if (!productId) return;
+      var targetUrl = card.getAttribute('data-product-url') || ('product-details.html?id=' + encodeURIComponent(productId));
 
       card.addEventListener('click', function (e) {
         if (e.target.closest('button, a, input, select')) return;
@@ -1278,19 +1287,32 @@ if (!customElements.get('sticky-header')) {
 
       function purchase(openDrawer, button) {
         if (!selectedVariant || !selectedVariant.availableForSale || !button) return;
+        var variantToAdd = selectedVariant;
+        var variantTitleToAdd = variantLabel(variantToAdd);
+        var quantityToAdd = quantity;
+        if (window.elvareShopifyCart && /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname)) {
+          console.debug('[Shopify product] Purchase selection', {
+            productTitle: product.title,
+            shopifyProductId: product.id,
+            selectedVariantTitle: variantTitleToAdd,
+            merchandiseId: variantToAdd.id,
+            quantity: quantityToAdd
+          });
+        }
         var originalContent = button.innerHTML;
         button.disabled = true;
         button.innerHTML = '<span>ADDING TO BAG...</span><span>✦</span>';
         addToCart({
           id: product.handle,
-          merchandiseId: selectedVariant.id,
-          variant: variantLabel(selectedVariant),
+          shopifyProductId: product.id,
+          merchandiseId: variantToAdd.id,
+          variant: variantTitleToAdd,
           name: product.title,
-          price: Number(selectedVariant.price.amount),
+          price: Number(variantToAdd.price.amount),
           image: images[0] ? images[0].url : ''
-        }, openDrawer, quantity).then(function () {
+        }, openDrawer, quantityToAdd).then(function () {
           if (feedback) {
-            feedback.textContent = quantity + ' × ' + product.title + ' (' + variantLabel(selectedVariant) + ') added to your bag.';
+            feedback.textContent = quantityToAdd + ' × ' + product.title + ' (' + variantTitleToAdd + ') added to your bag.';
             feedback.setAttribute('role', 'status');
           }
           if (openDrawer) {
@@ -1852,6 +1874,78 @@ if (!customElements.get('sticky-header')) {
   // ==========================================================================
   // UNIFIED ADD-TO-CART INTERACTIONS (COMBO, FEATURED, CURATED & COLLECTION)
   // ==========================================================================
+  var shopifyProductLookups = Object.create(null);
+
+  function getShopifyCardProduct(handle) {
+    if (!shopifyProductLookups[handle]) {
+      shopifyProductLookups[handle] = window.elvareShopifyCart.getProduct(handle).catch(function (error) {
+        delete shopifyProductLookups[handle];
+        throw error;
+      });
+    }
+    return shopifyProductLookups[handle];
+  }
+
+  function formatShopifyCardMoney(money) {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: money.currencyCode,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }).format(Number(money.amount)).replace(/^([^\d]+)\s?/, '$1 ');
+  }
+
+  function hydrateShopifyProductButton(button, handle) {
+    var card = button.closest('.elvare-collection__card, .sarkar-featured__card, .sarkar-combo__details');
+    button.disabled = true;
+    button.setAttribute('aria-busy', 'true');
+
+    getShopifyCardProduct(handle).then(function (product) {
+      var variants = product.variants.nodes;
+      var variant = variants.find(function (item) { return item.availableForSale; });
+      var variantLabel = variant
+        ? variant.selectedOptions.map(function (option) { return option.value; }).join(' · ') || variant.title
+        : '';
+      var image = product.featuredImage || (product.images.nodes && product.images.nodes[0]);
+
+      button.dataset.shopifyProductId = product.id;
+      button.dataset.shopifyProductTitle = product.title;
+      button.dataset.shopifyVariantId = variant ? variant.id : '';
+      button.dataset.shopifyVariantTitle = variantLabel;
+      button.disabled = !variant;
+      button.removeAttribute('aria-busy');
+      button.setAttribute('aria-label', variant
+        ? 'Add ' + product.title + ' (' + variantLabel + ') to Cart'
+        : product.title + ' is sold out');
+      if (!variant) button.textContent = 'SOLD OUT';
+
+      if (!card) return;
+      var title = card.querySelector('.elvare-collection__item-title, .sarkar-featured__title-price h3 a, .sarkar-combo__title a');
+      if (title) {
+        title.textContent = product.title + (variantLabel ? ' (' + variantLabel + ')' : '');
+      }
+      var primaryImage = card.querySelector('.elvare-collection__img--primary, .sarkar-featured__image img, .sarkar-combo__image img');
+      if (primaryImage && image) {
+        primaryImage.src = image.url;
+        primaryImage.alt = image.altText || product.title;
+      }
+      var currentPrice = card.querySelector('.elvare-price-current, .sarkar-featured__prices strong');
+      if (currentPrice && variant) currentPrice.textContent = formatShopifyCardMoney(variant.price);
+      var comparePrice = card.querySelector('.elvare-price-compare');
+      if (comparePrice) {
+        comparePrice.textContent = variant && variant.compareAtPrice
+          ? formatShopifyCardMoney(variant.compareAtPrice)
+          : '';
+        comparePrice.style.display = variant && variant.compareAtPrice ? '' : 'none';
+      }
+    }).catch(function (error) {
+      button.disabled = true;
+      button.removeAttribute('aria-busy');
+      var message = card && card.querySelector('.sarkar-combo__message, [data-featured-message], .elvare-collection__feedback');
+      if (message) message.textContent = error instanceof Error ? error.message : 'Could not load this Shopify product.';
+    });
+  }
+
   function initAddToCartButtons() {
     var selectors = ['[data-combo-add]', '[data-featured-add]', '[data-collection-add]', '[data-add-to-cart]'];
     var buttons = document.querySelectorAll(selectors.join(','));
@@ -1860,11 +1954,25 @@ if (!customElements.get('sticky-header')) {
       if (button.dataset.cartInitialized) return;
       button.dataset.cartInitialized = 'true';
 
-      var prod = resolveProduct(button);
+      var productHandle = button.getAttribute('data-shopify-handle')
+        || (button.closest('[data-shopify-handle]') || {}).getAttribute?.('data-shopify-handle');
+      var prod = productHandle ? null : resolveProduct(button);
       var card = button.closest('.sarkar-combo__details, .sarkar-featured__info, .elvare-collection__content, .elvare-prod-card');
       var message = card ? card.querySelector('.sarkar-combo__message, [data-featured-message], .elvare-collection__feedback') : null;
 
+      if (productHandle && window.elvareShopifyCart) {
+        hydrateShopifyProductButton(button, productHandle);
+      }
+
       button.addEventListener('click', function () {
+        if (productHandle && !window.elvareShopifyCart) {
+          showShopifyCartError('Shopify product data is unavailable. Please refresh and try again.');
+          return;
+        }
+        if (!productHandle && !prod) {
+          showShopifyCartError('This product is not mapped to a Shopify product.');
+          return;
+        }
         var original = button.innerHTML;
         button.disabled = true;
         button.style.opacity = '0.75';
@@ -1872,10 +1980,33 @@ if (!customElements.get('sticky-header')) {
         if (message) message.textContent = '';
 
         if (window.elvareShopifyCart) {
-          addToCart(prod, true).then(function () {
+          var addRequest;
+          if (productHandle) {
+            var merchandiseId = button.dataset.shopifyVariantId;
+            if (!merchandiseId) {
+              button.disabled = false;
+              button.style.opacity = '';
+              button.innerHTML = original;
+              showShopifyCartError('No available Shopify variant was found for this product.');
+              return;
+            }
+            addRequest = window.elvareShopifyCart.addVariant(merchandiseId, 1, {
+              productTitle: button.dataset.shopifyProductTitle || '',
+              productId: button.dataset.shopifyProductId || '',
+              variantTitle: button.dataset.shopifyVariantTitle || ''
+            }).then(function (cart) {
+              if (window.openCartDrawer) window.openCartDrawer();
+              return cart;
+            });
+          } else {
+            addRequest = addToCart(prod, true);
+          }
+          addRequest.then(function () {
             button.innerHTML = '<span>ADDED ✓</span>';
             if (message) {
-              message.textContent = prod.name + ' added to your bag.';
+              message.textContent = productHandle
+                ? (button.dataset.shopifyProductTitle || 'Product') + ' (' + (button.dataset.shopifyVariantTitle || 'Default variant') + ') added to your bag.'
+                : prod.name + ' added to your bag.';
               message.style.color = '#16a34a';
             }
             setTimeout(function () {

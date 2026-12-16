@@ -62,7 +62,11 @@ export function ShopifyProductCard({ product }: { product: StorefrontProduct }) 
     setAdded(false);
     setError('');
     try {
-      await elvareShopifyCart.addVariant(variant.id);
+      await elvareShopifyCart.addVariant(variant.id, 1, {
+        productTitle: product.title,
+        productId: product.id,
+        variantTitle: variant.selectedOptions.map((option) => option.value).join(' · ') || variant.title,
+      });
       setAdded(true);
       window.openCartDrawer?.();
     } catch (cause) {
