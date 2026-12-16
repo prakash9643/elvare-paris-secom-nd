@@ -2294,6 +2294,8 @@ if (!customElements.get('sticky-header')) {
   if (document.body.classList.contains('elvare-distributor-page')) {
     var distForm = document.getElementById('elvareDistributorForm');
     if (distForm) {
+      var distSubmissionInProgress = false;
+      var distSubmissionId = '';
       distForm.addEventListener('submit', function (e) {
         e.preventDefault();
         var fullName = (document.getElementById('distFullName') || {}).value || '';
@@ -2307,31 +2309,79 @@ if (!customElements.get('sticky-header')) {
         var submitBtn = document.getElementById('distSubmitBtn');
 
         var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+        var phoneDigits = phone.replace(/\D/g, '');
 
-        if (!fullName.trim() || !company.trim() || !emailValid || !phone.trim() || !location.trim() || !businessType.trim() || !territory.trim()) {
+        if (!fullName.trim() || !company.trim() || !emailValid || phoneDigits.length < 7 || phoneDigits.length > 15 || !location.trim() || !businessType.trim() || !territory.trim()) {
           if (statusEl) {
             statusEl.className = 'elvare-form-status is-error';
-            statusEl.textContent = 'Please complete all required fields (*) with a valid email address before submitting.';
+            statusEl.textContent = 'Please complete all required fields (*) with a valid email address and phone number before submitting.';
           }
           return;
         }
 
+        if (distSubmissionInProgress) return;
+        if (!distSubmissionId) {
+          distSubmissionId = window.crypto && window.crypto.randomUUID
+            ? window.crypto.randomUUID()
+            : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (character) {
+              var random = Math.random() * 16 | 0;
+              return (character === 'x' ? random : (random & 0x3 | 0x8)).toString(16);
+            });
+        }
+        distSubmissionInProgress = true;
         if (submitBtn) {
           submitBtn.disabled = true;
           submitBtn.innerHTML = '<span>SENDING ENQUIRY...</span><span>→</span>';
         }
 
-        setTimeout(function () {
+        if (statusEl) {
+          statusEl.className = 'elvare-form-status';
+          statusEl.textContent = '';
+        }
+
+        var formData = new FormData(distForm);
+        var payload = {};
+        formData.forEach(function (value, key) {
+          if (typeof value === 'string') payload[key] = value;
+        });
+        payload.submissionId = distSubmissionId;
+
+        fetch('/api/distributor-enquiries', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function (response) {
+          return response.json().catch(function () {
+            throw new Error('The enquiry service returned an invalid response. Please try again.');
+          }).then(function (result) {
+            if (!response.ok || !result || result.ok !== true) {
+              throw new Error(result && typeof result.message === 'string'
+                ? result.message
+                : 'We could not submit your enquiry. Please try again.');
+            }
+            return result;
+          });
+        }).then(function () {
           if (statusEl) {
             statusEl.className = 'elvare-form-status is-success';
             statusEl.textContent = 'Thank you, ' + fullName.trim() + '. Your distributor enquiry for ' + company.trim() + ' has been received. Our commercial team will review your profile and respond within 1–2 business days.';
           }
           distForm.reset();
+          distSubmissionId = '';
+        }).catch(function (error) {
+          if (statusEl) {
+            statusEl.className = 'elvare-form-status is-error';
+            statusEl.textContent = error && error.message
+              ? error.message
+              : 'We could not submit your enquiry. Your details are still here; please try again.';
+          }
+        }).finally(function () {
+          distSubmissionInProgress = false;
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.innerHTML = '<span>SEND MY ENQUIRY</span><span>→</span>';
           }
-        }, 450);
+        });
       });
     }
 

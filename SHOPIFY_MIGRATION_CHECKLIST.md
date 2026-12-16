@@ -21,7 +21,7 @@
 | `cart.html` | Cart rows, quantity/removal, promo, gift note, checkout modal | Routed; original markup rendered through React | Uses Storefront cart lines, discount/note mutations, and Shopify checkout URL; real-store validation pending |
 | `about.html` | Brand story, founders, metrics, film | Routed; original markup rendered through React | Static content |
 | `contact.html` | Concierge form and FAQ | Routed; original markup rendered through React | Form still simulates success |
-| `become-a-distributor.html` | Partner information, navigation, FAQ, enquiry form | Routed; original markup rendered through React | Form still simulates success |
+| `become-a-distributor.html` | Partner information, navigation, FAQ, enquiry form | Routed; original form markup/design retained | Secure server-side endpoint writes distributor enquiries to Shopify Admin metaobjects; live deployment verification pending |
 | `privacy-policy.html` | Legal content, section navigation | Routed; original markup rendered through React | Static content |
 | `terms.html` | Legal content, section navigation | Routed; original markup rendered through React | Static content |
 | `404.html` | Bespoke not-found design | Used for unknown React routes | Static not-found HTTP status needs deployment-specific verification |
@@ -37,7 +37,13 @@ The React route layer is an intentional design-preservation bridge, not a comple
 - [ ] Move cart ID persistence from browser storage into a server-managed session during Hydrogen adoption.
 - [x] Replace React product-card/product-detail commerce data with Shopify products, variants, prices, availability, and media.
 - [ ] Move remaining PDP product-specific copy/metadata and all informational forms to configured Shopify content or secure submission services.
-- [ ] Replace simulated newsletter, contact, and distributor form outcomes with configured secure submission destinations.
+- [ ] Replace simulated newsletter and contact form outcomes with configured secure submission destinations.
+- [x] Distributor enquiries use a server-side Shopify Admin GraphQL endpoint; Admin credentials are not Vite/browser variables.
+- [x] Distributor form validation, honeypot, origin check, distributed rate limiting, and retry-safe idempotency are implemented without changing the form layout.
+- [x] First valid submission provisions the `distributor_enquiry` definition and creates a separate entry with all required and optional form fields, submission time, and `New` status.
+- [x] User confirmed the Shopify Dev Dashboard app and target store share the same Shopify organization.
+- [ ] Configure the app with `read_metaobjects` and `write_metaobjects`, install it on this store, and configure Upstash Redis, allowed origin, and server-side deployment environment variables.
+- [ ] Deploy the function and submit a live enquiry; verify all fields and status in Shopify Admin under **Content > Metaobjects > Distributor Enquiry**.
 - [x] Shopify cart mutations use merchandise/line IDs and check availability when resolving a selected variant.
 - [ ] Add robust loading, empty, and error states that match the existing visual system.
 - [ ] Add structured product data, canonical URLs, and accessible status announcements without altering the layout.
@@ -50,7 +56,13 @@ The React route layer is an intentional design-preservation bridge, not a comple
 - [x] Existing React storefront cart calls the Storefront API for cart lifecycle and checkout redirection; no mock cart or fake order confirmation is used by this React entry point.
 - [x] Deployment configuration sends page routes to the React entry point.
 - [ ] Configure the real Shopify store domain, public Storefront API token, API version, account URLs, products, collections, and customer account mode.
-- [ ] Implement server-side operations only if required; Admin API tokens must remain server-side and must never be shipped in Vite `VITE_` variables.
+- [x] Distributor Admin API writes are server-side; Admin API tokens remain outside Vite `VITE_` variables and client bundles.
+- [x] Serverless distributor enquiry route is available for Vercel and Netlify at `POST /api/distributor-enquiries`.
+- [x] Server-side configuration documented: `SHOPIFY_STORE_DOMAIN`, `SHOPIFY_CLIENT_ID`, `SHOPIFY_CLIENT_SECRET`, optional legacy `SHOPIFY_ADMIN_ACCESS_TOKEN`, `SHOPIFY_ADMIN_API_VERSION`, `DISTRIBUTOR_ALLOWED_ORIGIN`, `UPSTASH_REDIS_REST_URL`, and `UPSTASH_REDIS_REST_TOKEN`.
+- [x] Client credentials grant implemented with server-memory token caching, `expires_in` handling, required scope checks, and a single retry after HTTP 401.
+- [x] Automated tests cover token exchange payload, server-only token use, warm-instance caching, scope validation, and one-time 401 reauthentication.
+- [ ] Verify the app is installed and has Admin API `read_metaobjects` / `write_metaobjects` scopes; confirm the store and app are in the same Shopify organization for client credentials.
+- [ ] If the target store is outside the app organization, configure an installed custom/public app and implement the standalone OAuth authorization-code flow (or eligible public-app client assertion flow) instead.
 - [ ] Migrate the Vite app to Hydrogen/React Router server rendering and adapt its data layer to Oxygen runtime/cache conventions.
 - [ ] Configure payment providers, shipping rates, taxes, and discounts in Shopify Admin.
 - [ ] Validate production deploy and Shopify-hosted account/checkout behavior.
@@ -58,6 +70,8 @@ The React route layer is an intentional design-preservation bridge, not a comple
 ## Verification still required
 
 - [x] Production build, source verification, and TypeScript check pass after the Storefront cart integration.
+- [x] `npm run test:distributor` passes isolated tests for field normalization, invalid inputs, honeypot/origin/method protections, rate limiting, idempotency, successful record creation, and Shopify failure responses.
+- [ ] Live Shopify submission and Admin record inspection are not yet verified; required Admin/Redis environment variables and a deployed serverless endpoint are not available in the development workspace.
 - [ ] Run every existing route and exercise menus, filters, sliders, variants, cart, forms, and accordions at desktop and mobile breakpoints.
 - [ ] Compare screenshots to the original at matched viewport sizes; retain exact typography, spacing, layout, transitions, and image crops.
 - [x] Browser check confirms missing Storefront configuration is surfaced and does not create a fake cart or order.

@@ -9,6 +9,7 @@
     "build:static": "node scripts/build.js",
     "verify": "node scripts/build.js --verify-only",
     "typecheck": "tsc --noEmit -p react/tsconfig.json",
+    "test:distributor": "node --test tests/distributor-enquiries.test.js",
     "preview": "vite preview --config react/vite.config.ts"
   },
   "dependencies": {

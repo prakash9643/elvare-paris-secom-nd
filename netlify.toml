@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/*"
   [headers.values]
@@ -18,6 +22,11 @@
   for = "/images/*"
   [headers.values]
     Cache-Control = "public, max-age=2592000"
+
+[[redirects]]
+  from = "/api/distributor-enquiries"
+  to = "/.netlify/functions/distributor-enquiries"
+  status = 200
 
 [[redirects]]
   from = "/*"
